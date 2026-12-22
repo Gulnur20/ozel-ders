@@ -5,7 +5,6 @@ const OGRETMEN = {
   siteAdi: "Okul Arkadaşım",      // Logoda ve sekmede görünen site adı
   ad: "İbrahim",                  // Sadece ad (ör. "Elif")
   adSoyad: "İbrahim Karatağ",     // Ad Soyad (ör. "Elif Yılmaz")
-  telefon: "0500 000 00 00",      // Görünen telefon
   eposta: "karatagibrahim890890@gmail.com",// Form mesajları bu adrese gelir
   bolge: "İstanbul",
 };
@@ -14,10 +13,7 @@ const OGRETMEN = {
 // Bilgileri sayfaya yerleştir
 document.querySelectorAll("[data-field]").forEach((el) => {
   const f = el.dataset.field;
-  if (f === "telefonLink") {
-    el.href = "tel:" + OGRETMEN.telefon.replace(/\s+/g, "");
-    el.textContent = OGRETMEN.telefon;
-  } else if (f === "epostaLink") {
+  if (f === "epostaLink") {
     el.href = "mailto:" + OGRETMEN.eposta;
     el.textContent = OGRETMEN.eposta;
   } else if (OGRETMEN[f]) {
@@ -102,7 +98,7 @@ form.addEventListener("submit", async (e) => {
     form.reset();
     setNote("Teşekkürler! Mesajınız iletildi, en kısa sürede size dönüş yapılacak.", "success");
   } catch {
-    setNote(`Mesaj gönderilemedi. Lütfen ${OGRETMEN.telefon} numarasından ulaşın.`, "error");
+    setNote(`Mesaj gönderilemedi. Lütfen ${OGRETMEN.eposta} adresine e-posta gönderin.`, "error");
   } finally {
     btn.disabled = false;
     btn.textContent = "Gönder";

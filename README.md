@@ -8,7 +8,7 @@
 - Mobil uyumlu tasarım
 
 ## Bilgileri güncelleme
-Öğretmenin adı, telefonu, e-postası ve bölgesi `script.js` dosyasının en üstündeki `OGRETMEN` nesnesinden değiştirilir.
+Öğretmenin adı, e-postası ve bölgesi `script.js` dosyasının en üstündeki `OGRETMEN` nesnesinden değiştirilir.
 
 ## Yayınlama
 Saf HTML/CSS/JS'dir, derleme gerekmez. GitHub Pages ile yayınlamak için: depo **Settings → Pages → Branch: main / (root)**.

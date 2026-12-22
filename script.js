@@ -6,8 +6,7 @@ const OGRETMEN = {
   ad: "İbrahim",                  // Sadece ad (ör. "Elif")
   adSoyad: "İbrahim Karatağ",     // Ad Soyad (ör. "Elif Yılmaz")
   telefon: "0500 000 00 00",      // Görünen telefon
-  whatsapp: "905000000000",       // Ülke koduyla, boşluksuz (ör. 905321234567)
-  eposta: "ornek@eposta.com",
+  eposta: "karatagibrahim890890@gmail.com",// Form mesajları bu adrese gelir
   bolge: "İstanbul",
 };
 /* ============================================================ */
@@ -16,13 +15,11 @@ const OGRETMEN = {
 document.querySelectorAll("[data-field]").forEach((el) => {
   const f = el.dataset.field;
   if (f === "telefonLink") {
-    el.href = "tel:+" + OGRETMEN.whatsapp;
+    el.href = "tel:" + OGRETMEN.telefon.replace(/\s+/g, "");
     el.textContent = OGRETMEN.telefon;
   } else if (f === "epostaLink") {
     el.href = "mailto:" + OGRETMEN.eposta;
     el.textContent = OGRETMEN.eposta;
-  } else if (f === "whatsappLink") {
-    el.href = "https://wa.me/" + OGRETMEN.whatsapp;
   } else if (OGRETMEN[f]) {
     el.textContent = OGRETMEN[f];
   }
@@ -55,10 +52,15 @@ const io = new IntersectionObserver(
 );
 revealEls.forEach((el) => io.observe(el));
 
-// İletişim formu → WhatsApp mesajı
+// İletişim formu → E-posta (FormSubmit.co üzerinden)
 const form = document.getElementById("contactForm");
 const note = document.getElementById("formNote");
-form.addEventListener("submit", (e) => {
+const btn = document.getElementById("formBtn");
+const setNote = (text, cls) => {
+  note.textContent = text;
+  note.className = "form-note" + (cls ? " " + cls : "");
+};
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   let ok = true;
   form.querySelectorAll("[required]").forEach((input) => {
@@ -67,20 +69,42 @@ form.addEventListener("submit", (e) => {
     if (empty) ok = false;
   });
   if (!ok) {
-    note.textContent = "Lütfen zorunlu alanları doldurun.";
-    note.classList.add("error");
+    setNote("Lütfen zorunlu alanları doldurun.", "error");
     return;
   }
-  note.textContent = "Form, bilgilerinizi WhatsApp mesajı olarak hazırlar.";
-  note.classList.remove("error");
 
   const d = new FormData(form);
-  const msg =
-    `Merhaba, özel ders hakkında bilgi almak istiyorum.\n\n` +
-    `Ad Soyad: ${d.get("veli")}\n` +
-    `Telefon: ${d.get("telefon")}\n` +
-    `Öğrencinin sınıfı: ${d.get("sinif")}\n` +
-    `Ders şekli: ${d.get("sekil")}\n` +
-    (d.get("mesaj") ? `Mesaj: ${d.get("mesaj")}` : "");
-  window.open(`https://wa.me/${OGRETMEN.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+  const veri = {
+    "Veli Adı Soyadı": d.get("veli"),
+    "Telefon": d.get("telefon"),
+    "E-posta": d.get("email") || "-",
+    "Öğrencinin Sınıfı": d.get("sinif"),
+    "Ders Şekli": d.get("sekil"),
+    "Mesaj": d.get("mesaj") || "-",
+    _subject: `Yeni özel ders talebi – ${d.get("veli")} (${d.get("sinif")})`,
+    _template: "table",
+    _captcha: "false",
+    _honey: d.get("_honey"),
+  };
+  if (d.get("email")) veri._replyto = d.get("email");
+
+  btn.disabled = true;
+  btn.textContent = "Gönderiliyor...";
+  setNote("");
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${OGRETMEN.eposta}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(veri),
+    });
+    const sonuc = await res.json().catch(() => ({}));
+    if (!res.ok || sonuc.success === "false" || sonuc.success === false) throw new Error(sonuc.message);
+    form.reset();
+    setNote("Teşekkürler! Mesajınız iletildi, en kısa sürede size dönüş yapılacak.", "success");
+  } catch {
+    setNote(`Mesaj gönderilemedi. Lütfen ${OGRETMEN.telefon} numarasından ulaşın.`, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Gönder";
+  }
 });

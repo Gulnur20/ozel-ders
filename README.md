@@ -4,11 +4,11 @@
 
 ## Bölümler
 - Giriş, Hakkımda, Verdiğim Dersler, Nasıl Çalışır?, SSS, İletişim
-- WhatsApp'a mesaj hazırlayan bilgi talep formu
+- Mesajları öğretmenin e-postasına gönderen bilgi talep formu (FormSubmit.co)
 - Mobil uyumlu tasarım
 
 ## Bilgileri güncelleme
-Öğretmenin adı, telefonu, WhatsApp numarası, e-postası ve bölgesi `script.js` dosyasının en üstündeki `OGRETMEN` nesnesinden değiştirilir.
+Öğretmenin adı, telefonu, e-postası ve bölgesi `script.js` dosyasının en üstündeki `OGRETMEN` nesnesinden değiştirilir.
 
 ## Yayınlama
 Saf HTML/CSS/JS'dir, derleme gerekmez. GitHub Pages ile yayınlamak için: depo **Settings → Pages → Branch: main / (root)**.

@@ -133,7 +133,7 @@
         <li class="step">
           <span class="step-num">1</span>
           <h3>İletişime Geçin</h3>
-          <p>Form ya da WhatsApp üzerinden ulaşın, çocuğunuzu ve ihtiyacınızı kısaca anlatın.</p>
+          <p>İletişim formu, telefon ya da e-posta ile ulaşın, çocuğunuzu ve ihtiyacınızı kısaca anlatın.</p>
         </li>
         <li class="step">
           <span class="step-num">2</span>
@@ -205,11 +205,10 @@
         <h2 class="section-title left">Hemen İletişime Geçin</h2>
         <p>Sorularınız için yazabilir ya da ücretsiz tanışma görüşmesi için randevu isteyebilirsiniz.</p>
         <ul class="contact-list">
-          <li><span>📞</span><a data-field="telefonLink" href="tel:+905000000000" data-text="telefon">0500 000 00 00</a></li>
-          <li><span>✉️</span><a data-field="epostaLink" href="mailto:ornek@eposta.com" data-text="eposta">ornek@eposta.com</a></li>
+          <li><span>📞</span><a data-field="telefonLink" href="tel:+905000000000">0500 000 00 00</a></li>
+          <li><span>✉️</span><a data-field="epostaLink" href="mailto:karatagibrahim890890@gmail.com">karatagibrahim890890@gmail.com</a></li>
           <li><span>📍</span><span data-field="bolge">İstanbul</span></li>
         </ul>
-        <a class="btn btn-whatsapp" data-field="whatsappLink" href="https://wa.me/905000000000" target="_blank" rel="noopener">💬 WhatsApp'tan Yaz</a>
       </div>
 
       <form class="contact-form" id="contactForm" novalidate>
@@ -220,6 +219,10 @@
         <label>Telefon
           <input type="tel" name="telefon" required placeholder="05xx xxx xx xx" />
         </label>
+        <label>E-posta <span class="optional">(isteğe bağlı)</span>
+          <input type="email" name="email" placeholder="ornek@eposta.com" />
+        </label>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="row">
           <label>Öğrencinin Sınıfı
             <select name="sinif" required>
@@ -241,8 +244,8 @@
         <label>Mesajınız
           <textarea name="mesaj" rows="4" placeholder="Çocuğunuzun ihtiyacından kısaca bahsedin..."></textarea>
         </label>
-        <button type="submit" class="btn btn-block">WhatsApp ile Gönder</button>
-        <p class="form-note" id="formNote">Form, bilgilerinizi WhatsApp mesajı olarak hazırlar.</p>
+        <button type="submit" class="btn btn-block" id="formBtn">Gönder</button>
+        <p class="form-note" id="formNote">Mesajınız doğrudan öğretmene e-posta olarak iletilir.</p>
       </form>
     </div>
   </section>
@@ -253,8 +256,6 @@
       <a href="#">Yukarı çık ↑</a>
     </div>
   </footer>
-
-  <a class="wa-float" data-field="whatsappLink" href="https://wa.me/905000000000" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
   <script src="script.js"></script>
 </body>

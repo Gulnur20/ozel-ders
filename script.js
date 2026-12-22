@@ -2,6 +2,7 @@
    ÖĞRETMEN BİLGİLERİ — Sadece burayı düzenlemeniz yeterli.
    ============================================================ */
 const OGRETMEN = {
+  siteAdi: "Okul Arkadaşım",      // Logoda ve sekmede görünen site adı
   ad: "İbrahim",                  // Sadece ad (ör. "Elif")
   adSoyad: "İbrahim Karatağ",     // Ad Soyad (ör. "Elif Yılmaz")
   telefon: "0500 000 00 00",      // Görünen telefon
@@ -26,7 +27,7 @@ document.querySelectorAll("[data-field]").forEach((el) => {
     el.textContent = OGRETMEN[f];
   }
 });
-document.title = `${OGRETMEN.adSoyad} | Özel Ders – İlkokul 1-4. Sınıf`;
+document.title = `${OGRETMEN.siteAdi} | ${OGRETMEN.adSoyad} – İlkokul Özel Ders`;
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Mobil menü

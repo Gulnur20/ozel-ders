@@ -2,8 +2,8 @@
    ÖĞRETMEN BİLGİLERİ — Sadece burayı düzenlemeniz yeterli.
    ============================================================ */
 const OGRETMEN = {
-  ad: "Öğretmen",                 // Sadece ad (ör. "Elif")
-  adSoyad: "Öğretmen Adı Soyadı", // Ad Soyad (ör. "Elif Yılmaz")
+  ad: "İbrahim",                  // Sadece ad (ör. "Elif")
+  adSoyad: "İbrahim Karatağ",     // Ad Soyad (ör. "Elif Yılmaz")
   telefon: "0500 000 00 00",      // Görünen telefon
   whatsapp: "905000000000",       // Ülke koduyla, boşluksuz (ör. 905321234567)
   eposta: "ornek@eposta.com",

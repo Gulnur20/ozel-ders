@@ -5,7 +5,8 @@ const OGRETMEN = {
   siteAdi: "Okul Arkadaşım",      // Logoda ve sekmede görünen site adı
   ad: "İbrahim",                  // Sadece ad (ör. "Elif")
   adSoyad: "İbrahim Karatağ",     // Ad Soyad (ör. "Elif Yılmaz")
-  eposta: "karatagibrahim890890@gmail.com",// Form mesajları bu adrese gelir
+  eposta: "karatagibrahim890890@gmail.com",// Sitede iletişim adresi olarak görünür
+  formAnahtari: "7770632e-3857-470d-afb0-8e9d573045ca", // Web3Forms Access Key (form mesajları bu hesaba gelir)
   bolge: "İstanbul",
 };
 /* ============================================================ */
@@ -48,7 +49,7 @@ const io = new IntersectionObserver(
 );
 revealEls.forEach((el) => io.observe(el));
 
-// İletişim formu → E-posta (FormSubmit.co üzerinden)
+// İletişim formu → E-posta (Web3Forms üzerinden)
 const form = document.getElementById("contactForm");
 const note = document.getElementById("formNote");
 const btn = document.getElementById("formBtn");
@@ -70,31 +71,36 @@ form.addEventListener("submit", async (e) => {
   }
 
   const d = new FormData(form);
+  // Gizli alan doluysa gönderen bir bottur: göndermeden başarılı gibi davran
+  if (d.get("_honey")) {
+    form.reset();
+    setNote("Teşekkürler! Mesajınız iletildi, en kısa sürede size dönüş yapılacak.", "success");
+    return;
+  }
   const veri = {
+    access_key: OGRETMEN.formAnahtari,
+    subject: `Yeni özel ders talebi – ${d.get("veli")} (${d.get("sinif")})`,
+    from_name: OGRETMEN.siteAdi,
     "Veli Adı Soyadı": d.get("veli"),
     "Telefon": d.get("telefon"),
     "E-posta": d.get("email") || "-",
     "Öğrencinin Sınıfı": d.get("sinif"),
     "Ders Şekli": d.get("sekil"),
     "Mesaj": d.get("mesaj") || "-",
-    _subject: `Yeni özel ders talebi – ${d.get("veli")} (${d.get("sinif")})`,
-    _template: "table",
-    _captcha: "false",
-    _honey: d.get("_honey"),
   };
-  if (d.get("email")) veri._replyto = d.get("email");
+  if (d.get("email")) veri.replyto = d.get("email");
 
   btn.disabled = true;
   btn.textContent = "Gönderiliyor...";
   setNote("");
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${OGRETMEN.eposta}`, {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(veri),
     });
     const sonuc = await res.json().catch(() => ({}));
-    if (!res.ok || sonuc.success === "false" || sonuc.success === false) throw new Error(sonuc.message);
+    if (!res.ok || !sonuc.success) throw new Error(sonuc.message);
     form.reset();
     setNote("Teşekkürler! Mesajınız iletildi, en kısa sürede size dönüş yapılacak.", "success");
   } catch {

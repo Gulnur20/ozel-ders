@@ -49,6 +49,19 @@ const io = new IntersectionObserver(
 );
 revealEls.forEach((el) => io.observe(el));
 
+// KVKK Aydınlatma Metni penceresi
+const kvkkDialog = document.getElementById("kvkkDialog");
+document.querySelectorAll("[data-open-kvkk]").forEach((b) =>
+  b.addEventListener("click", (e) => {
+    e.preventDefault(); // onay kutusunun etiketine tıklayınca kutuyu işaretlemesin
+    kvkkDialog.showModal();
+  })
+);
+document.getElementById("kvkkClose").addEventListener("click", () => kvkkDialog.close());
+kvkkDialog.addEventListener("click", (e) => {
+  if (e.target === kvkkDialog) kvkkDialog.close(); // dışına tıklayınca kapat
+});
+
 // İletişim formu → E-posta (Web3Forms üzerinden)
 const form = document.getElementById("contactForm");
 const note = document.getElementById("formNote");
@@ -61,12 +74,19 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   let ok = true;
   form.querySelectorAll("[required]").forEach((input) => {
+    if (input.type === "checkbox") return;
     const empty = !input.value.trim();
     input.classList.toggle("invalid", empty);
     if (empty) ok = false;
   });
   if (!ok) {
     setNote("Lütfen zorunlu alanları doldurun.", "error");
+    return;
+  }
+  const onay = form.elements.kvkk;
+  onay.classList.toggle("invalid", !onay.checked);
+  if (!onay.checked) {
+    setNote("Devam etmek için Aydınlatma Metni'ni onaylamanız gerekiyor.", "error");
     return;
   }
 
@@ -87,6 +107,7 @@ form.addEventListener("submit", async (e) => {
     "Öğrencinin Sınıfı": d.get("sinif"),
     "Ders Şekli": d.get("sekil"),
     "Mesaj": d.get("mesaj") || "-",
+    "KVKK Onayı": `Aydınlatma Metni onaylandı (${new Date().toLocaleString("tr-TR")})`,
   };
   if (d.get("email")) veri.replyto = d.get("email");
 

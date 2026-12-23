@@ -243,6 +243,10 @@
         <label>Mesajınız
           <textarea name="mesaj" rows="4" placeholder="Çocuğunuzun ihtiyacından kısaca bahsedin..."></textarea>
         </label>
+        <label class="consent">
+          <input type="checkbox" name="kvkk" required />
+          <span><button type="button" class="link-btn" data-open-kvkk>Aydınlatma Metni</button>'ni okudum; bilgilerimin bana dönüş yapılması amacıyla işlenmesini ve bu amaçla yurt dışındaki e-posta/form hizmetlerine aktarılmasını kabul ediyorum.</span>
+        </label>
         <button type="submit" class="btn btn-block" id="formBtn">Gönder</button>
         <p class="form-note" id="formNote">Mesajınız doğrudan öğretmene e-posta olarak iletilir.</p>
       </form>
@@ -252,9 +256,40 @@
   <footer class="footer">
     <div class="container footer-inner">
       <p>© <span id="year"></span> <span data-field="adSoyad">İbrahim Karatağ</span> · Sınıf Öğretmeni Adayı – YTÜ</p>
+      <button type="button" class="link-btn" data-open-kvkk>KVKK Aydınlatma Metni</button>
       <a href="#">Yukarı çık ↑</a>
     </div>
   </footer>
+
+  <!-- KVKK AYDINLATMA METNİ -->
+  <dialog class="kvkk-dialog" id="kvkkDialog" aria-labelledby="kvkkTitle">
+    <div class="kvkk-content">
+      <h3 id="kvkkTitle">Kişisel Verilerin Korunması Hakkında Aydınlatma Metni</h3>
+      <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, veri sorumlusu sıfatıyla <strong data-field="adSoyad">İbrahim Karatağ</strong> olarak kişisel verilerinizi aşağıda açıklanan şekilde işliyorum.</p>
+
+      <h4>1. İşlenen kişisel veriler</h4>
+      <p>İletişim formu aracılığıyla paylaştığınız ad-soyad, telefon numarası, e-posta adresi (isteğe bağlı), öğrencinin sınıf düzeyi, tercih edilen ders şekli ve mesajınızda yer verdiğiniz bilgiler.</p>
+
+      <h4>2. İşleme amacı</h4>
+      <p>Özel ders talebinize dönüş yapmak, tanışma görüşmesi planlamak ve ders hizmetine ilişkin sorularınızı yanıtlamak. Verileriniz bu amaçlar dışında kullanılmaz, reklam veya pazarlama amacıyla işlenmez.</p>
+
+      <h4>3. Hukuki sebep ve toplama yöntemi</h4>
+      <p>Verileriniz, bu internet sitesindeki form aracılığıyla elektronik ortamda; KVKK m.5/2-(c) uyarınca bir sözleşmenin kurulmasıyla doğrudan ilgili olması ve m.5/2-(f) uyarınca meşru menfaat hukuki sebeplerine dayanılarak toplanır.</p>
+
+      <h4>4. Aktarım</h4>
+      <p>Form mesajları, e-posta olarak iletilmesi amacıyla form hizmeti sağlayıcısı (Web3Forms) ve e-posta hizmeti sağlayıcısı (Google/Gmail) üzerinden iletilir. Bu hizmetlerin sunucuları yurt dışında bulunduğundan verileriniz, formdaki onayınıza dayanılarak (KVKK m.9) yurt dışına aktarılmış olur. Bunun dışında verileriniz üçüncü kişilerle paylaşılmaz.</p>
+
+      <h4>5. Saklama süresi</h4>
+      <p>Verileriniz, talebiniz sonuçlandıktan sonra en geç 1 yıl içinde silinir. Ders hizmeti başlarsa hizmet süresince saklanır.</p>
+
+      <h4>6. Haklarınız</h4>
+      <p>KVKK m.11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, silinmesini isteme ve işlemeye itiraz etme haklarına sahipsiniz. Taleplerinizi <a data-field="epostaLink" href="mailto:karatagibrahim890890@gmail.com">karatagibrahim890890@gmail.com</a> adresine iletebilirsiniz; en geç 30 gün içinde yanıtlanır.</p>
+
+      <p class="kvkk-tip">Lütfen mesajınızda çocuğunuzla ilgili sağlık bilgisi gibi gereğinden fazla ayrıntı paylaşmayın; bu tür bilgiler tanışma görüşmesinde konuşulabilir.</p>
+
+      <button type="button" class="btn btn-block" id="kvkkClose">Kapat</button>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

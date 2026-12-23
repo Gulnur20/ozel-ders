@@ -208,6 +208,21 @@ img { max-width: 100%; }
 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .optional { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+/* KVKK */
+.contact-form label.consent { flex-direction: row; align-items: flex-start; gap: 0.6rem; font-weight: 400; font-size: 0.85rem; line-height: 1.45; color: var(--muted); }
+.consent input { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; flex-shrink: 0; accent-color: currentColor; }
+.consent input.invalid { outline: 2px solid #e03131; outline-offset: 2px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; cursor: pointer; }
+.footer .link-btn { font-weight: 400; color: #d9dbe5; }
+.footer .link-btn:hover { color: #fff; }
+.kvkk-dialog { max-width: 640px; width: calc(100% - 2rem); max-height: 85vh; border: 0; border-radius: 16px; padding: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.kvkk-dialog::backdrop { background: rgba(0,0,0,0.5); }
+.kvkk-content { padding: 1.6rem; font-size: 0.92rem; line-height: 1.6; }
+.kvkk-content h3 { margin-bottom: 0.8rem; }
+.kvkk-content h4 { margin: 1rem 0 0.3rem; font-size: 0.98rem; }
+.kvkk-content a { text-decoration: underline; word-break: break-all; }
+.kvkk-tip { margin: 1rem 0; font-style: italic; }
+
 .form-note.success { color: #2b8a3e; font-weight: 700; }
 
 /* Görünme animasyonu */
